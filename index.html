@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>DOBLENG TOOLS - All Tools In One Place</title>
+
+  <!-- Fonts: Drone Squad (lokal jika tersedia) + Fallback Orbitron & Space Grotesk -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- External CSS -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body oncontextmenu="return false;">
+
+  <!-- Background Web Fullscreen -->
+  <div class="bg-video-container">
+    <img src="https://i.imgur.com/JncmqrG.jpeg" alt="Background Web" />
+  </div>
+  <div class="bg-video-overlay"></div>
+
+  <!-- Audio Source -->
+  <audio id="bgAudio" preload="metadata" src="https://f.top4top.io/m_4015l2iuf0.mp3"></audio>
+
+  <!-- Toast Container -->
+  <div class="toast-wrap" id="toastWrap"></div>
+
+  <!-- Mobile Header -->
+  <header class="mobile-header">
+    <div class="brand-mini">
+      <img src="https://i.imgur.com/uwcTsyt.jpeg" alt="Logo DT" />
+      <div>
+        <div class="brand-title">DOBLENG TOOLS</div>
+        <div class="brand-sub">ALL TOOLS IN ONE</div>
+      </div>
+    </div>
+  </header>
+
+  <div class="app-layout">
+    <!-- Desktop Sidebar -->
+    <aside class="sidebar">
+      <div class="brand-box">
+        <img class="brand-logo" src="https://i.imgur.com/uwcTsyt.jpeg" alt="Logo DT" />
+        <div>
+          <div class="brand-title">DOBLENG TOOLS</div>
+          <div class="brand-sub">PAISDOBLENG</div>
+        </div>
+      </div>
+
+      <ul class="nav-list">
+        <li>
+          <button class="nav-btn active" data-target="view-home">
+            <i data-lucide="home" style="width:18px;height:18px;"></i>
+            <span>Home</span>
+          </button>
+        </li>
+        <li>
+          <button class="nav-btn" data-target="view-tools">
+            <i data-lucide="download-cloud" style="width:18px;height:18px;"></i>
+            <span>Tools</span>
+          </button>
+        </li>
+        <li>
+          <button class="nav-btn" data-target="view-cnn">
+            <i data-lucide="newspaper" style="width:18px;height:18px;"></i>
+            <span>CNN</span>
+          </button>
+        </li>
+        <li>
+          <button class="nav-btn" data-target="view-profil">
+            <i data-lucide="user-round" style="width:18px;height:18px;"></i>
+            <span>Profil</span>
+          </button>
+        </li>
+      </ul>
+
+      <div class="sidebar-footer">
+        DOBLENG TOOLS<br />POWERED BY PAISDOBLENG
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+      <!-- 1. HOME -->
+      <section id="view-home" class="view-section active">
+        <div class="hero-banner">
+          <video autoplay muted loop playsinline src="https://l.top4top.io/m_4015sbpis1.mp4"></video>
+        </div>
+
+        <div class="music-card" id="musicCard">
+          <div class="music-top">
+            <img class="music-cover" src="https://i.imgur.com/Q71kWcs.jpeg" alt="Cover Musik" />
+            <div class="music-meta">
+              <div class="music-title">DOBLENG VIBES</div>
+              <div class="music-artist">PAISDOBLENG • Audio Mix</div>
+            </div>
+            <div class="eq-bars" aria-hidden="true">
+              <span></span><span></span><span></span><span></span><span></span>
+            </div>
+          </div>
+
+          <div class="music-progress-row">
+            <span class="music-time" id="timeCurrent">0:00</span>
+            <div class="progress-track" id="progressTrack">
+              <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <span class="music-time right" id="timeRemain">-0:00</span>
+          </div>
+
+          <div class="music-controls">
+            <button class="m-icon-btn" id="btnShuffle" aria-label="Shuffle">
+              <i data-lucide="shuffle" style="width:18px;height:18px;"></i>
+            </button>
+            <button class="m-icon-btn" id="btnPrev" aria-label="Restart">
+              <i data-lucide="skip-back" style="width:20px;height:20px;"></i>
+            </button>
+            <button class="m-play-btn" id="btnPlayPause" aria-label="Play / Pause">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+                <path d="M8 5v14l11-7z"/>
+              </svg>
+            </button>
+            <button class="m-icon-btn" id="btnNext" aria-label="Forward 10s">
+              <i data-lucide="skip-forward" style="width:20px;height:20px;"></i>
+            </button>
+            <button class="m-icon-btn" id="btnRepeat" aria-label="Repeat">
+              <i data-lucide="repeat" style="width:18px;height:18px;"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="crypto-panel" id="cryptoPanel">
+          <div class="crypto-head">
+            <div class="crypto-head-title">
+              <i data-lucide="cpu" style="width:16px;height:16px;"></i>
+              <span>SYSTEM MONITOR</span>
+            </div>
+            <div class="crypto-live-badge">
+              <span class="crypto-live-dot"></span>
+              <span id="sysActiveLabel">CPU LIVE</span>
+            </div>
+          </div>
+
+          <div class="crypto-grid">
+            <div class="crypto-mini active" data-metric="cpu" role="button" tabindex="0">
+              <div class="crypto-pair">
+                <span>CPU LOAD</span>
+                <span class="crypto-chg" id="cpuTemp">52°C</span>
+              </div>
+              <div class="crypto-price" id="cpuVal">38%</div>
+            </div>
+            <div class="crypto-mini" data-metric="ram" role="button" tabindex="0">
+              <div class="crypto-pair">
+                <span>RAM USAGE</span>
+                <span class="crypto-chg" id="ramTotal">16 GB</span>
+              </div>
+              <div class="crypto-price" id="ramVal">6.4 GB</div>
+            </div>
+            <div class="crypto-mini" data-metric="gpu" role="button" tabindex="0">
+              <div class="crypto-pair">
+                <span>GPU LOAD</span>
+                <span class="crypto-chg" id="gpuTemp">48°C</span>
+              </div>
+              <div class="crypto-price" id="gpuVal">29%</div>
+            </div>
+          </div>
+
+          <div class="crypto-chart-wrap" style="cursor:pointer;" id="sysChartWrap" title="Sentuh grafik untuk refresh spike">
+            <canvas id="cryptoChart"></canvas>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. TOOLS -->
+      <section id="view-tools" class="view-section">
+        <div class="section-head glass-card">
+          <div>
+            <h2>
+              <i data-lucide="download-cloud" style="width:20px;height:20px;"></i>
+              AIO DOWNLOADER
+            </h2>
+            <p>Unduh video & audio (MP4 / MP3) dari berbagai platform secara otomatis.</p>
+          </div>
+        </div>
+
+        <div class="tool-panel glass-card">
+          <div style="font-size:13px;font-weight:600;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,0.5);">
+            Masukkan Tautan Video
+          </div>
+          <div class="input-group">
+            <input type="url" id="aioInput" class="glass-input" placeholder="Tempel link TikTok, IG, YouTube, FB..." />
+            <button class="btn" id="aioClearBtn" type="button" title="Hapus link">
+              <i data-lucide="trash-2" style="width:16px;height:16px;"></i>
+            </button>
+            <button class="btn" id="aioPasteBtn" type="button">
+              <i data-lucide="clipboard-paste" style="width:16px;height:16px;"></i>
+              Paste
+            </button>
+            <button class="btn btn-solid" id="aioDownloadBtn" type="button">
+              <i data-lucide="download" id="aioBtnIcon" style="width:16px;height:16px;"></i>
+              <span id="aioBtnText">Download</span>
+            </button>
+          </div>
+
+          <div class="result-box glass-card" id="aioResult"></div>
+        </div>
+      </section>
+
+      <!-- 3. CNN LATEST NEWS -->
+      <section id="view-cnn" class="view-section">
+        <div class="section-head glass-card">
+          <div>
+            <h2>
+              <i data-lucide="newspaper" style="width:20px;height:20px;"></i>
+              CNN LATEST NEWS
+            </h2>
+            <p>Berita terbaru otomatis diperbarui setiap 5 menit.</p>
+          </div>
+          <button class="btn" id="cnnRefreshBtn" type="button">
+            <i data-lucide="refresh-cw" style="width:15px;height:15px;"></i>
+            Refresh
+          </button>
+        </div>
+
+        <div class="news-grid" id="cnnGrid">
+          <div class="glass-card" style="padding:20px;grid-column:1/-1;text-align:center;color:var(--text-secondary);">
+            Memuat berita terbaru...
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. PROFIL DEVELOPER -->
+      <section id="view-profil" class="view-section">
+        <div class="section-head glass-card">
+          <div>
+            <h2>
+              <i data-lucide="user-round" style="width:20px;height:20px;"></i>
+              DEVELOPER PROFIL
+            </h2>
+            <p>Informasi pengembang resmi DOBLENG TOOLS.</p>
+          </div>
+        </div>
+
+        <div class="dev-card glass-card">
+          <div class="dev-banner-wrap">
+            <img class="dev-banner-img" src="https://i.imgur.com/kP1we5B.jpeg" alt="PAISDOBLENG Banner" />
+          </div>
+          <div class="dev-body">
+            <div class="dev-name-row">
+              <span class="dev-name">PAISDOBLENG</span>
+              <span class="verified-badge" title="Verified Developer">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="#1d9bf0">
+                  <path d="M22.5 12.5c0-1.58-.875-2.95-2.148-3.6.154-.435.238-.905.238-1.4 0-2.21-1.71-3.998-3.818-3.998-.47 0-.92.084-1.336.25C14.818 2.415 13.51 1.5 12 1.5s-2.816.917-3.437 2.25c-.415-.165-.866-.25-1.336-.25-2.11 0-3.818 1.79-3.818 4 0 .494.083.964.237 1.4-1.272.65-2.147 2.018-2.147 3.6 0 1.495.782 2.798 1.942 3.486-.02.17-.032.34-.032.514 0 2.21 1.708 4 3.818 4 .47 0 .92-.086 1.335-.25.62 1.334 1.926 2.25 3.437 2.25 1.512 0 2.818-.916 3.437-2.25.415.163.865.248 1.336.248 2.11 0 3.818-1.79 3.818-4 0-.174-.012-.344-.033-.513 1.158-.687 1.943-1.99 1.943-3.484zm-6.616-3.334l-4.334 6.5c-.145.217-.382.334-.625.334-.143 0-.288-.04-.416-.126l-.115-.094-2.415-2.415c-.293-.293-.293-.768 0-1.06s.768-.294 1.06 0l1.77 1.767 3.825-5.74c.23-.345.696-.436 1.04-.207.346.23.44.696.21 1.04z"/>
+                </svg>
+              </span>
+            </div>
+            <div class="dev-role">Creator &amp; Lead Developer • DOBLENG TOOLS</div>
+            <p>
+              Membangun utilitas web modern yang cepat, ringan, dan elegan dengan sentuhan glassmorphism transparan.
+            </p>
+            <a class="btn btn-solid" href="https://www.instagram.com/dobleng.xrt?cnvx=MTkycDl4emUyOXFnbA==" target="_blank" rel="noopener noreferrer">
+              <i data-lucide="instagram" style="width:16px;height:16px;"></i>
+              Kunjungi Instagram
+            </a>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Floating Feedback Button & Popup -->
+  <button class="fb-fab" id="fbToggleBtn" aria-label="Feedback" title="Feedback">
+    <i data-lucide="user-round" style="width:22px;height:22px;"></i>
+  </button>
+
+  <div class="fb-popup glass-card" id="fbPopup">
+    <div class="fb-popup-head">
+      <h3>
+        <i data-lucide="message-square" style="width:16px;height:16px;"></i>
+        Kirim Feedback
+      </h3>
+      <button class="m-icon-btn" id="fbCloseBtn" style="width:30px;height:30px;" aria-label="Tutup">
+        <i data-lucide="x" style="width:16px;height:16px;"></i>
+      </button>
+    </div>
+    <form class="fb-form" id="fbForm">
+      <input type="text" id="fbName" class="glass-input" placeholder="Nama kamu..." required />
+      <textarea id="fbMessage" class="glass-textarea" placeholder="Tulis saran atau masukan..." required></textarea>
+      <button type="submit" class="btn btn-solid" id="fbSubmitBtn">
+        <i data-lucide="send" style="width:15px;height:15px;"></i>
+        Kirim
+      </button>
+    </form>
+  </div>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="bottom-nav">
+    <button class="bnav-btn active" data-target="view-home">
+      <i data-lucide="home" style="width:18px;height:18px;"></i>
+      <span>Home</span>
+    </button>
+    <button class="bnav-btn" data-target="view-tools">
+      <i data-lucide="download-cloud" style="width:18px;height:18px;"></i>
+      <span>Tools</span>
+    </button>
+    <button class="bnav-btn" data-target="view-cnn">
+      <i data-lucide="newspaper" style="width:18px;height:18px;"></i>
+      <span>CNN</span>
+    </button>
+    <button class="bnav-btn" data-target="view-profil">
+      <i data-lucide="user-round" style="width:18px;height:18px;"></i>
+      <span>Profil</span>
+    </button>
+  </nav>
+
+  <!-- External JavaScript -->
+  <script src="script.js"></script>
+</body>
+</html>
